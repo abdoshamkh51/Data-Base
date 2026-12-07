@@ -1,27 +1,32 @@
-CREATE TABLE STUDENTS (
-    NAME VARCHAR2(100),
-    MARKS NUMBER(5,2)
+CREATE TABLE Employee (
+    id NUMBER PRIMARY KEY,
+    name VARCHAR2(100),
+    age NUMBER
 );
-INSERT INTO STUDENTS (NAME, MARKS)
-VALUES ('Ahmed', 95);
 
-INSERT INTO STUDENTS (NAME, MARKS)
-VALUES ('Mohamed', 85);
-INSERT INTO STUDENTS (NAME, MARKS)
-VALUES ('Ali', 75);
-INSERT INTO STUDENTS (NAME, MARKS)
-VALUES ('Omar', 65);
-INSERT INTO STUDENTS (NAME, MARKS)
-VALUES ('Sara', 90);
+CREATE TABLE Phone (
+    id NUMBER PRIMARY KEY,
+    phoneNumber VARCHAR2(20),
+    employee_id NUMBER UNIQUE,
+
+    CONSTRAINT fk_phone_employee
+    FOREIGN KEY (employee_id)
+    REFERENCES Employee(id)
+);
+
+INSERT INTO Employee VALUES (1, 'Ahmed', 25);
+INSERT INTO Employee VALUES (2, 'Mohamed', 30);
+
+INSERT INTO Phone VALUES (1, '01012345678', 1);
+INSERT INTO Phone VALUES (2, '01112345678', 2);
+
 COMMIT;
-SELECT * FROM STUDENTS;
+
 SELECT
-    NAME,
-    MARKS,
-    CASE
-        WHEN MARKS >= 90 THEN 'A'
-        WHEN MARKS >= 80 THEN 'B'
-        WHEN MARKS >= 70 THEN 'C'
-        ELSE 'F'
-    END AS GRADE
-FROM STUDENTS;
+    Employee.id,
+    Employee.name,
+    Employee.age,
+    Phone.phoneNumber
+FROM Employee
+JOIN Phone
+ON Employee.id = Phone.employee_id;

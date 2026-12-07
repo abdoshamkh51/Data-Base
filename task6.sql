@@ -1,43 +1,36 @@
--- Q1. Use DECODE to achieve the same result as CASE
-
-SELECT
-    NAME,
-    MARKS,
-    DECODE(
-        TRUNC(MARKS / 10),
-        10, 'A',
-        9, 'A',
-        8, 'B',
-        7, 'C',
-        'F'
-    ) AS GRADE
-FROM STUDENTS;
 
 
--- Q2. Create ORDERS table
-
-CREATE TABLE ORDERS (
-    STATUS CHAR(1)
+CREATE TABLE Language (
+    id NUMBER PRIMARY KEY,
+    name VARCHAR2(100)
 );
 
+CREATE TABLE Teacher (
+    id NUMBER PRIMARY KEY,
+    name VARCHAR2(100),
+    salary NUMBER,
+    language_id NUMBER,
 
--- Q3. Insert order statuses
+    CONSTRAINT fk_teacher_language
+    FOREIGN KEY (language_id)
+    REFERENCES Language(id)
+);
 
-INSERT INTO ORDERS (STATUS) VALUES ('P');
-INSERT INTO ORDERS (STATUS) VALUES ('S');
-INSERT INTO ORDERS (STATUS) VALUES ('D');
+INSERT INTO Language VALUES (1, 'English');
+INSERT INTO Language VALUES (2, 'French');
+
+INSERT INTO Teacher VALUES (1, 'Ahmed', 15000, 1);
+INSERT INTO Teacher VALUES (2, 'Mohamed', 12000, 1);
+INSERT INTO Teacher VALUES (3, 'Ali', 14000, 2);
 
 COMMIT;
 
-
--- Q3. Display full status using DECODE
-
 SELECT
-    STATUS,
-    DECODE(
-        STATUS,
-        'P', 'Pending',
-        'S', 'Shipped',
-        'D', 'Delivered'
-    ) AS FULL_STATUS
-FROM ORDERS;
+    t.id,
+    t.name,
+    t.salary,
+    l.name AS language_name
+FROM Teacher t
+JOIN Language l
+ON t.language_id = l.id;
+
